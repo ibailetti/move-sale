@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveSale — Turn what you leave behind into cash</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    /* ─── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── Tokens ─────────────────────────────────────────────── */
+    :root {
+      --cream:  #EDE0C8;
+      --dark:   #1C1209;
+      --orange: #E8550A;
+      --sand:   #A89880;
+      --muted:  #6B5B4E;
+      --border: 1.5px solid #1C1209;
+    }
+
+    /* ─── Base ───────────────────────────────────────────────── */
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Merriweather', serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .af { font-family: 'Abril Fatface', serif; }
+    .mw { font-family: 'Merriweather', serif; }
+
+    /* ─── Layout helpers ─────────────────────────────────────── */
+    .border-b { border-bottom: var(--border); }
+    .border-r  { border-right:  var(--border); }
+    .border-t  { border-top:    var(--border); }
+    .border-l  { border-left:   var(--border); }
+
+    /* ─── Navbar ─────────────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: var(--border);
+      padding: 13px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo { font-size: 22px; letter-spacing: -0.3px; color: var(--dark); }
+
+    .navbar-links { display: flex; align-items: center; gap: 28px; }
+
+    .navbar-links a {
+      font-size: 12px;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: .03em;
+      transition: opacity .15s;
+    }
+    .navbar-links a:hover { opacity: .6; }
+
+    .btn-dark {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 8px 18px;
+      font-family: 'Merriweather', serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: opacity .15s;
+    }
+    .btn-dark:hover { opacity: .8; }
+
+    .btn-orange {
+      background: var(--orange);
+      color: var(--dark);
+      border: var(--border);
+      padding: 12px 28px;
+      font-family: 'Merriweather', serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: opacity .15s;
+    }
+    .btn-orange:hover { opacity: .85; }
+
+    /* ─── Hero ───────────────────────────────────────────────── */
+    .hero {
+      background: var(--cream);
+      padding: 40px 40px 0;
+      border-bottom: var(--border);
+    }
+
+    .hero-heading {
+      font-size: clamp(72px, 12vw, 120px);
+      line-height: .88;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: var(--border);
+      padding: 18px 0 28px;
+    }
+
+    .hero-sub p {
+      font-size: 12px;
+      line-height: 1.85;
+      padding-right: 24px;
+      color: var(--dark);
+    }
+
+    .hero-search { border-left: var(--border); padding-left: 24px; }
+
+    .search-bar {
+      display: flex;
+      border: var(--border);
+      overflow: hidden;
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-family: 'Merriweather', serif;
+      font-size: 12px;
+      color: var(--dark);
+      outline: none;
+    }
+
+    .search-bar input::placeholder { color: var(--muted); }
+
+    .search-bar button {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 0 18px;
+      font-family: 'Merriweather', serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: opacity .15s;
+    }
+    .search-bar button:hover { opacity: .8; }
+
+    .popular {
+      margin-top: 10px;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── Orange marquee strip ───────────────────────────────── */
+    .marquee-strip {
+      background: var(--orange);
+      border-bottom: var(--border);
+      padding: 12px 40px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-strip span {
+      font-size: 14px;
+      letter-spacing: .06em;
+      color: var(--dark);
+      margin-right: 28px;
+    }
+
+    /* ─── Stats row ──────────────────────────────────────────── */
+    .stats {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: var(--border);
+    }
+
+    .stat {
+      padding: 18px 24px;
+      text-align: center;
+    }
+    .stat:not(:last-child) { border-right: var(--border); }
+
+    .stat-num  { font-size: 28px; line-height: 1; }
+    .stat-label { font-size: 10px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ─── Section header ─────────────────────────────────────── */
+    .section-header {
+      background: var(--cream);
+      border-bottom: var(--border);
+      padding: 15px 40px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .section-header h2 { font-size: 17px; }
+
+    .section-header a {
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .03em;
+    }
+    .section-header a:hover { color: var(--dark); }
+
+    /* ─── Category filters ───────────────────────────────────── */
+    .filters {
+      background: var(--cream);
+      border-bottom: var(--border);
+      padding: 14px 40px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Merriweather', serif;
+      font-size: 11px;
+      padding: 6px 14px;
+      border: var(--border);
+      cursor: pointer;
+      background: transparent;
+      color: var(--dark);
+      transition: background .15s, color .15s;
+    }
+    .filter-pill.active,
+    .filter-pill:hover { background: var(--dark); color: var(--cream); }
+
+    /* ─── Product grid ───────────────────────────────────────── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: var(--border);
+    }
+
+    .product-cell {
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .product-cell:hover { background: #E5D7BF; }
+
+    .product-cell:not(:nth-child(3n)) { border-right: var(--border); }
+    .product-cell { border-bottom: var(--border); }
+
+    .product-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: var(--border);
+      transition: filter .15s;
+    }
+    .product-cell:hover .product-img { filter: brightness(.93); }
+
+    .product-img i { font-size: 64px; color: var(--dark); }
+
+    .condition-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: 'Abril Fatface', serif;
+      font-size: 10px;
+      padding: 3px 9px;
+      letter-spacing: .07em;
+    }
+
+    .condition-badge.dark  { background: var(--dark);   color: var(--cream); }
+    .condition-badge.orange{ background: var(--orange); color: var(--cream); }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--cream);
+      border: var(--border);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: 'Abril Fatface', serif;
+      font-size: 13px;
+      color: var(--dark);
+      transition: background .15s;
+    }
+    .fav-btn:hover { background: var(--dark); color: var(--cream); }
+
+    .product-info { padding: 14px 16px; }
+
+    .product-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      line-height: 1.4;
+    }
+
+    .product-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .product-price { font-size: 28px; line-height: 1; color: var(--dark); }
+    .product-price sup { font-size: 14px; }
+
+    .product-dist {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .tag {
+      font-family: 'Merriweather', serif;
+      font-size: 9px;
+      border: 1px solid var(--dark);
+      padding: 2px 8px;
+      color: var(--dark);
+      letter-spacing: .03em;
+    }
+
+    /* ─── How it works ───────────────────────────────────────── */
+    .how-it-works {
+      background: var(--dark);
+      padding: 48px 40px;
+    }
+
+    .how-heading {
+      font-size: 52px;
+      line-height: .9;
+      color: var(--cream);
+      margin-bottom: 36px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .step:not(:last-child) { border-right: 1px solid #3A2C1C; padding-right: 24px; }
+    .step:not(:first-child) { padding-left: 24px; }
+
+    .step-num {
+      font-size: 40px;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .step-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .step-desc {
+      font-size: 11px;
+      color: var(--sand);
+      line-height: 1.75;
+    }
+
+    /* ─── Seller CTA ─────────────────────────────────────────── */
+    .seller-cta {
+      background: var(--orange);
+      border-top: var(--border);
+      border-bottom: var(--border);
+      padding: 40px 40px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .seller-cta h2 {
+      font-size: 42px;
+      line-height: 1;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .seller-cta p {
+      font-size: 12px;
+      color: var(--dark);
+      opacity: .75;
+      line-height: 1.75;
+      max-width: 400px;
+    }
+
+    /* ─── Testimonials ───────────────────────────────────────── */
+    .testimonials {
+      background: var(--cream);
+      border-bottom: var(--border);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .testimonial { padding: 24px 40px; }
+    .testimonial:first-child { border-right: var(--border); }
+
+    .stars {
+      font-family: 'Abril Fatface', serif;
+      font-size: 18px;
+      color: var(--orange);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .testimonial blockquote {
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.8;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .testimonial cite {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      font-style: normal;
+    }
+
+    /* ─── Active movers ──────────────────────────────────────── */
+    .movers { background: var(--cream); border-bottom: var(--border); }
+
+    .movers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mover-card { padding: 20px 40px; }
+    .mover-card:not(:last-child) { border-right: var(--border); }
+
+    .mover-avatar {
+      width: 40px;
+      height: 40px;
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .mover-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+    .mover-meta { font-size: 10px; color: var(--muted); margin-bottom: 8px; }
+    .mover-items { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+    .mover-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+    .mover-tag {
+      font-size: 9px;
+      border: 1px solid var(--dark);
+      padding: 2px 7px;
+      color: var(--dark);
+      font-family: 'Merriweather', serif;
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 28px 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #3A2C1C;
+    }
+
+    .footer-logo { font-size: 20px; color: var(--cream); }
+
+    .footer-tagline { font-size: 10px; color: var(--sand); text-transform: uppercase; letter-spacing: .06em; }
+
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; }
+
+    .footer-links a {
+      font-size: 10px;
+      color: var(--sand);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-copy { font-size: 10px; color: #4A3828; }
+
+    /* ═══════════════════════════════════════════════════════════
+       TABLET  640px – 1023px
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 1023px) {
+
+      /* Navbar ------------------------------------------------ */
+      .navbar { padding: 12px 24px; }
+      /* Hide category links; keep Browse + Post item */
+      .navbar-links a:nth-child(n+2) { display: none; }
+
+      /* Hero -------------------------------------------------- */
+      .hero { padding: 28px 24px 0; }
+      .hero-sub { grid-template-columns: 1fr; }
+      .hero-sub > p {
+        padding-right: 0;
+        padding-bottom: 16px;
+        border-bottom: var(--border);
+        margin-bottom: 16px;
+      }
+      .hero-search { border-left: none; padding-left: 0; }
+
+      /* Strips / stats ---------------------------------------- */
+      .marquee-strip { padding: 10px 24px; }
+      .stat { padding: 14px 12px; }
+      .stat-num { font-size: 22px; }
+
+      /* Filters ----------------------------------------------- */
+      .filters {
+        padding: 12px 24px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+
+      /* Section headers --------------------------------------- */
+      .section-header { padding: 14px 24px; }
+
+      /* Product grid: 2 columns ------------------------------ */
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      /* Reset desktop 3n rule, apply 2n rule */
+      .product-cell:not(:nth-child(3n)) { border-right: none; }
+      .product-cell:nth-child(odd)       { border-right: var(--border); }
+      .product-img { height: 170px; }
+      .product-img i { font-size: 56px; }
+
+      /* How it works ----------------------------------------- */
+      .how-it-works { padding: 36px 24px; }
+      .how-heading { font-size: 40px; }
+
+      /* Movers ----------------------------------------------- */
+      .mover-card { padding: 18px 24px; }
+
+      /* Seller CTA ------------------------------------------- */
+      .seller-cta { padding: 32px 24px; gap: 24px; }
+      .seller-cta h2 { font-size: 32px; }
+
+      /* Testimonials ----------------------------------------- */
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .testimonial { padding: 20px 24px; }
+      .testimonial:first-child { border-right: none; border-bottom: var(--border); }
+
+      /* Footer ----------------------------------------------- */
+      footer { padding: 24px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MOBILE  < 640px
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 639px) {
+
+      /* Navbar ----------------------------------------------- */
+      .navbar { padding: 11px 16px; }
+      /* Hide all nav links on mobile — just logo + button */
+      .navbar-links a { display: none; }
+      .navbar-links { gap: 0; }
+
+      /* Hero ------------------------------------------------- */
+      .hero { padding: 20px 16px 0; }
+      .hero-heading {
+        font-size: clamp(48px, 13vw, 72px);
+        letter-spacing: -1.5px;
+        margin-bottom: 14px;
+      }
+      .hero-sub { padding: 12px 0 18px; }
+      /* Hide tagline text — heading carries the message */
+      .hero-sub > p { display: none; }
+      .hero-search { border-left: none; padding-left: 0; }
+
+      /* Orange strip ----------------------------------------- */
+      .marquee-strip { padding: 9px 16px; }
+      .marquee-strip span { font-size: 12px; margin-right: 16px; }
+
+      /* Stats ------------------------------------------------ */
+      .stat { padding: 11px 6px; }
+      .stat-num { font-size: 17px; }
+      .stat-label { font-size: 8px; letter-spacing: .02em; }
+
+      /* Filters ---------------------------------------------- */
+      .filters {
+        padding: 10px 16px;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+      .filter-pill { font-size: 10px; padding: 5px 11px; white-space: nowrap; }
+
+      /* Section headers -------------------------------------- */
+      .section-header { padding: 11px 16px; }
+      .section-header h2 { font-size: 14px; }
+      .section-header a { font-size: 10px; }
+
+      /* Product grid: 2 cols on mobile ----------------------- */
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .product-cell:not(:nth-child(3n)) { border-right: none; }
+      .product-cell:nth-child(odd)       { border-right: var(--border); }
+      .product-img { height: 120px; }
+      .product-img i { font-size: 40px; }
+      .condition-badge { font-size: 7px; padding: 2px 5px; top: 7px; left: 7px; }
+      .fav-btn { width: 26px; height: 26px; font-size: 11px; top: 7px; right: 7px; }
+      .product-info { padding: 9px 10px; }
+      .product-name { font-size: 10px; letter-spacing: .02em; }
+      .product-desc { font-size: 9px; margin-bottom: 7px; line-height: 1.5; }
+      .product-price { font-size: 20px; }
+      .product-price sup { font-size: 10px; }
+      .product-dist { font-size: 9px; }
+      /* Hide tags on mobile — not enough room */
+      .tags { display: none; }
+
+      /* How it works ----------------------------------------- */
+      .how-it-works { padding: 28px 16px; }
+      .how-heading { font-size: 30px; margin-bottom: 22px; }
+      /* Stack steps vertically */
+      .steps { grid-template-columns: 1fr; }
+      .step:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #3A2C1C;
+        padding-right: 0;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+      }
+      .step:not(:first-child) { padding-left: 0; }
+      .step-num { font-size: 28px; margin-bottom: 6px; }
+      .step-title { font-size: 10px; }
+      .step-desc { font-size: 10px; }
+
+      /* Movers ----------------------------------------------- */
+      .movers-grid { grid-template-columns: 1fr; }
+      .mover-card { padding: 16px; border-right: none !important; }
+      .mover-card:not(:last-child) { border-bottom: var(--border); }
+
+      /* Seller CTA ------------------------------------------- */
+      .seller-cta {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 24px 16px;
+      }
+      .seller-cta h2 { font-size: 28px; }
+      .seller-cta p { max-width: 100%; }
+      /* Full-width button on mobile */
+      .seller-cta .btn-dark {
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+      }
+
+      /* Testimonials ----------------------------------------- */
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .testimonial { padding: 18px 16px; }
+      .testimonial:first-child { border-right: none; border-bottom: var(--border); }
+      .testimonial blockquote { font-size: 11px; }
+
+      /* Footer ----------------------------------------------- */
+      footer { padding: 20px 16px; }
+      .footer-top { flex-direction: column; gap: 4px; }
+      .footer-tagline { display: none; }
+      .footer-links { gap: 14px; }
+      .footer-links a { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ───────────────────────────────────────────── -->
+  <nav class="navbar">
+    <span class="af navbar-logo">MoveSale</span>
+    <nav class="navbar-links">
+      <a href="#">Browse</a>
+      <a href="#">Furniture</a>
+      <a href="#">Appliances</a>
+      <a href="#">Kitchen</a>
+      <a href="#">Decor & Plants</a>
+      <button class="btn-dark">+ Post item</button>
+    </nav>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <h1 class="af hero-heading">Move<br>Sale.</h1>
+    <div class="hero-sub">
+      <p>The marketplace for people on the move. Turn what you leave behind into cash before moving day arrives.</p>
+      <div class="hero-search">
+        <div class="search-bar">
+          <input type="text" placeholder='Try "IKEA sofa" or "Samsung fridge"…' />
+          <button>Search</button>
+        </div>
+        <p class="popular mw">Popular: sofa &middot; washing machine &middot; dining table &middot; plants &middot; bed frame</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Orange strip ──────────────────────────────────────── -->
+  <div class="marquee-strip">
+    <span class="af">· FURNITURE</span>
+    <span class="af">· APPLIANCES</span>
+    <span class="af">· KITCHEN</span>
+    <span class="af">· DECOR &amp; PLANTS</span>
+    <span class="af">· FURNITURE</span>
+    <span class="af">· APPLIANCES</span>
+    <span class="af">· KITCHEN</span>
+    <span class="af">· DECOR &amp; PLANTS</span>
+    <span class="af">· FURNITURE</span>
+    <span class="af">· APPLIANCES</span>
+  </div>
+
+  <!-- ── Stats ─────────────────────────────────────────────── -->
+  <div class="stats">
+    <div class="stat">
+      <div class="af stat-num">14,200+</div>
+      <div class="mw stat-label">Items sold</div>
+    </div>
+    <div class="stat">
+      <div class="af stat-num">$312</div>
+      <div class="mw stat-label">Avg earned per seller</div>
+    </div>
+    <div class="stat">
+      <div class="af stat-num">36 hrs</div>
+      <div class="mw stat-label">Avg time to sell</div>
+    </div>
+  </div>
+
+  <!-- ── Category filters ──────────────────────────────────── -->
+  <div class="filters">
+    <button class="filter-pill active mw"><i class="ti ti-layout-grid"></i> All</button>
+    <button class="filter-pill mw"><i class="ti ti-armchair"></i> Furniture</button>
+    <button class="filter-pill mw"><i class="ti ti-tool"></i> Appliances</button>
+    <button class="filter-pill mw"><i class="ti ti-chef-hat"></i> Kitchen</button>
+    <button class="filter-pill mw"><i class="ti ti-plant"></i> Decor &amp; Plants</button>
+  </div>
+
+  <!-- ── Section header ────────────────────────────────────── -->
+  <div class="section-header">
+    <h2 class="af">Nearby listings</h2>
+    <a href="#" class="mw">See all listings →</a>
+  </div>
+
+  <!-- ── Product grid ──────────────────────────────────────── -->
+  <div class="product-grid">
+
+    <!-- 1 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#C5B49A">
+        <i class="ti ti-armchair"></i>
+        <span class="condition-badge dark">LIKE NEW</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">West Elm Sectional Sofa</div>
+        <div class="product-desc">Gray, 3-piece, expertly maintained. Local pickup only.</div>
+        <div class="product-price-row">
+          <span class="af product-price">890<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 2.1 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">furniture</span>
+          <span class="tag">sofa</span>
+          <span class="tag">west elm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#A8C5B4">
+        <i class="ti ti-books"></i>
+        <span class="condition-badge dark">GOOD</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">IKEA KALLAX 4×4 Shelf</div>
+        <div class="product-desc">White finish, includes 4 storage boxes. Self-pickup.</div>
+        <div class="product-price-row">
+          <span class="af product-price">65<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 0.8 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">furniture</span>
+          <span class="tag">shelf</span>
+          <span class="tag">ikea</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#C5C5D4">
+        <i class="ti ti-refresh"></i>
+        <span class="condition-badge orange">EXCELLENT</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">LG Front-Load Washer (2022)</div>
+        <div class="product-desc">5.0 cu ft, silver, barely used. Local pickup.</div>
+        <div class="product-price-row">
+          <span class="af product-price">340<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 4.1 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">appliances</span>
+          <span class="tag">washer</span>
+          <span class="tag">lg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#D4A574">
+        <i class="ti ti-chef-hat"></i>
+        <span class="condition-badge dark">GOOD</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">KitchenAid Stand Mixer 5qt</div>
+        <div class="product-desc">Empire Red, all attachments included. A kitchen staple.</div>
+        <div class="product-price-row">
+          <span class="af product-price">240<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 1.9 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">kitchen</span>
+          <span class="tag">mixer</span>
+          <span class="tag">kitchenaid</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#C4A882">
+        <i class="ti ti-layout-board"></i>
+        <span class="condition-badge dark">LIKE NEW</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Round Dining Table + 4 Chairs</div>
+        <div class="product-desc">Walnut finish, seats 4 comfortably. Beautiful condition throughout.</div>
+        <div class="product-price-row">
+          <span class="af product-price">380<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 1.2 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">furniture</span>
+          <span class="tag">dining</span>
+          <span class="tag">table</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#B4A0C8">
+        <i class="ti ti-layout"></i>
+        <span class="condition-badge dark">GOOD</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Moroccan Wool Rug 8×10 ft</div>
+        <div class="product-desc">Deep blue, geometric pattern. Hand-knotted wool.</div>
+        <div class="product-price-row">
+          <span class="af product-price">420<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 3.0 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">decor</span>
+          <span class="tag">rug</span>
+          <span class="tag">moroccan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#8BBF8B">
+        <i class="ti ti-plant"></i>
+        <span class="condition-badge orange">EXCELLENT</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Fiddle Leaf Fig, 5 ft Tall</div>
+        <div class="product-desc">Healthy, thriving. Comes in a terracotta planter pot.</div>
+        <div class="product-price-row">
+          <span class="af product-price">75<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 0.3 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">plants</span>
+          <span class="tag">decor</span>
+          <span class="tag">indoor</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#C8B4A0">
+        <i class="ti ti-coffee"></i>
+        <span class="condition-badge dark">LIKE NEW</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Nespresso Vertuo + Frother</div>
+        <div class="product-desc">Matte black, 50 capsules included. Used only twice.</div>
+        <div class="product-price-row">
+          <span class="af product-price">85<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 0.5 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">kitchen</span>
+          <span class="tag">coffee</span>
+          <span class="tag">nespresso</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="product-cell">
+      <div class="product-img" style="background:#B4C5C5">
+        <i class="ti ti-bed"></i>
+        <span class="condition-badge orange">EXCELLENT</span>
+        <button class="fav-btn" aria-label="Save item">♡</button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">King Platform Bed Frame</div>
+        <div class="product-desc">Solid oak, minimal headboard. No box spring needed.</div>
+        <div class="product-price-row">
+          <span class="af product-price">280<sup>.00</sup></span>
+          <span class="product-dist mw"><i class="ti ti-map-pin" style="font-size:12px"></i> 2.8 mi</span>
+        </div>
+        <div class="tags">
+          <span class="tag">furniture</span>
+          <span class="tag">bedroom</span>
+          <span class="tag">bed</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── How it works ───────────────────────────────────────── -->
+  <section class="how-it-works">
+    <h2 class="af how-heading">How<br>it works.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="af step-num">01</div>
+        <div class="mw step-title">Snap a photo</div>
+        <div class="mw step-desc">List any item in under 2 minutes. Add a price, short description, and your pickup preference.</div>
+      </div>
+      <div class="step">
+        <div class="af step-num">02</div>
+        <div class="mw step-title">Chat with buyers</div>
+        <div class="mw step-desc">Interested buyers message you directly. Agree on a pickup time and day that works for both sides.</div>
+      </div>
+      <div class="step">
+        <div class="af step-num">03</div>
+        <div class="mw step-title">Get paid, move light</div>
+        <div class="mw step-desc">Collect cash or a bank transfer on pickup day. Less to pack means less to move — and more in your pocket.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Active movers ──────────────────────────────────────── -->
+  <section class="movers border-b">
+    <div class="section-header">
+      <h2 class="af">Active movers near you</h2>
+      <a href="#" class="mw">6 sellers in your area →</a>
+    </div>
+    <div class="movers-grid">
+      <div class="mover-card">
+        <div class="mover-avatar af">SK</div>
+        <div class="mw mover-name">Sarah K.</div>
+        <div class="mw mover-meta">Moving Jul 15 &middot; 1.4 mi away</div>
+        <div class="mw mover-items">23 items &middot; Furniture, Kitchen, Decor</div>
+        <div class="mover-tags">
+          <span class="mover-tag">Sofa</span>
+          <span class="mover-tag">Dining set</span>
+          <span class="mover-tag">+21 more</span>
+        </div>
+      </div>
+      <div class="mover-card">
+        <div class="mover-avatar af">MT</div>
+        <div class="mw mover-name">Marcus T.</div>
+        <div class="mw mover-meta">Moving Jun 28 &middot; 2.9 mi away</div>
+        <div class="mw mover-items">11 items &middot; Appliances, Electronics</div>
+        <div class="mover-tags">
+          <span class="mover-tag">Washer</span>
+          <span class="mover-tag">TV stand</span>
+          <span class="mover-tag">+9 more</span>
+        </div>
+      </div>
+      <div class="mover-card">
+        <div class="mover-avatar af">RL</div>
+        <div class="mw mover-name">Rosa L.</div>
+        <div class="mw mover-meta">Moving Jul 3 &middot; 0.6 mi away</div>
+        <div class="mw mover-items">18 items &middot; Plants, Decor, Kitchen</div>
+        <div class="mover-tags">
+          <span class="mover-tag">Plants</span>
+          <span class="mover-tag">Rugs</span>
+          <span class="mover-tag">+16 more</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Seller CTA ─────────────────────────────────────────── -->
+  <section class="seller-cta">
+    <div>
+      <h2 class="af">Are you the<br>one moving?</h2>
+      <p class="mw">List up to 30 items completely free. Reach buyers within 10 miles of your door before your moving day arrives.</p>
+    </div>
+    <button class="btn-dark" style="white-space:nowrap;padding:14px 28px;font-size:12px">Start selling for free</button>
+  </section>
+
+  <!-- ── Testimonials ───────────────────────────────────────── -->
+  <section class="testimonials">
+    <div class="section-header">
+      <h2 class="af">What sellers say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote class="mw">"Sold my dining table and couch in one weekend. Made $740 and my movers had half the work to do."</blockquote>
+        <cite class="mw">Priya M. &mdash; sold 14 items</cite>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote class="mw">"Buyers here are serious. No no-shows, no lowball offers. Listed my washer and had three solid offers within 3 hours."</blockquote>
+        <cite class="mw">James R. &mdash; sold 8 items</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <span class="af footer-logo">MoveSale</span>
+      <span class="mw footer-tagline">Local pickup only &middot; Zero fees</span>
+    </div>
+    <nav class="footer-links">
+      <a href="#" class="mw">How it works</a>
+      <a href="#" class="mw">Browse listings</a>
+      <a href="#" class="mw">Sell your items</a>
+      <a href="#" class="mw">Safety tips</a>
+      <a href="#" class="mw">Contact</a>
+    </nav>
+    <p class="mw footer-copy">&copy; 2026 MoveSale. All rights reserved.</p>
+  </footer>
+
+  <!-- ── Filter interaction ─────────────────────────────────── -->
+  <script>
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+        btn.style.background = btn.textContent === '♥' ? 'var(--dark)' : 'var(--cream)';
+        btn.style.color = btn.textContent === '♥' ? 'var(--cream)' : 'var(--dark)';
+      });
+    });
+  </script>
+
+</body>
+</html>
