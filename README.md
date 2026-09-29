@@ -146,7 +146,7 @@ Deliver everything in a single index.html file. No frameworks, no npm, no build 
 
 ## Live preview
 
-[ibailetti.github.io/move-sale](https://ibailetti.github.io/move-sale/)
+[ibailetti.github.io/move-sale-ecommerce](https://ibailetti.github.io/move-sale-ecommerce/)
 
 ---
 
